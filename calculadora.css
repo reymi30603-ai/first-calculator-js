@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #222;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Calculadora */
+#calculadora {
+    width: 1000px;
+    padding: 25px;
+    background: #111;
+    border-radius: 20px;
+    box-shadow: 0 0 25px black;
+}
+
+
+/* Pantalla */
+#pantalla {
+    height: 300px;
+    background: #333;
+    color: white;
+    font-size: 80px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* Botones de números */
+#numeros {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+
+/* Operaciones */
+#operaciones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+}
+
+
+/* Botones */
+.boton {
+    height: 80px;
+    width: 80px;
+    border: none;
+    border-radius: 12px;
+    font-size: 30px;
+    cursor: pointer;
+    background: #444;
+    color: white;
+}
+
+
+.boton:hover {
+    background: #666;
+}
+
+
+.boton:active {
+    transform: scale(0.95);
+}
+
+
+/* Operadores */
+.sumar,
+.restar,
+.multiplicar,
+.dividir,
+.porcentaje {
+    background: #ff9500;
+}
+
+
+/* Borrar */
+.borrar {
+    background: #d63031;
+}
+
+
+/* Punto */
+.punto {
+    background: #555;
+}
