@@ -2,6 +2,7 @@ const pantalla = document.getElementById("pantalla")
 const calcu = document.getElementById("calcu")
 const suma = document.getElementById("suma")
 const igual =document.getElementById("igual")
+const resta = document.getElementById("resta")
 let segundoNumero =false
 let primerNumero =""
 calcu.addEventListener("click",(e)=>{
@@ -9,25 +10,31 @@ calcu.addEventListener("click",(e)=>{
     if(!clicqueado.classList.contains("boton")){return pantalla.textContent}
     if(pantalla.textContent==0){pantalla.textContent=""}
     pantalla.textContent= pantalla.textContent + clicqueado.textContent 
-
-   if(segundoNumero===false) {
+    if(segundoNumero===false) {
     primerNumero+=clicqueado.textContent
     console.log(primerNumero + " Primer Numero")
-   }
-   else if
-   (clicqueado.classList.contains("numero")){
+    }
+    else if
+    (clicqueado.classList.contains("numero")){
     segundoNumero+=clicqueado.textContent
     
     console.log(segundoNumero + " Segundo Numero")
-   }
-   
-  
+    } 
 })
 suma.addEventListener("click",()=>{
     segundoNumero=""
 })
+resta.addEventListener("click",()=>{
+    segundoNumero=""
+})
+
 igual.addEventListener("click",()=>{
+    if(pantalla.textContent.includes("+")){
     const resultado =Number(primerNumero) + Number(segundoNumero)
-    pantalla.textContent = resultado
+    pantalla.textContent = resultado}
+    if(pantalla.textContent.includes("-")){
+        const resultado = Number(primerNumero)-Number(segundoNumero)
+        pantalla.textContent=resultado
+    }
 })
 
