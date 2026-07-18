@@ -25,6 +25,8 @@ calcu.addEventListener("click",(e)=>{
     } 
     if(e.target==ac){
         pantalla.textContent=0
+        primerNumero=""
+        segundoNumero=false
     }
 })
 suma.addEventListener("click",()=>{
