@@ -6,6 +6,7 @@ const calculadora={
     pantalla:null,
     botonesNumeros:null,
     botonesOperadores:null
+    
 }
 iniciarCalculadora()
 
@@ -22,11 +23,44 @@ function obtenerElementos(){
 }
 
 function eventos(){
-    calculadora.botonesOperadores.forEach(boton=> {
-        boton.addEventListener("click",()=>{
-            calculadora.pantalla.textContent = boton.textContent
+        calculadora.botonesOperadores.forEach(boton=> {
+            boton.addEventListener("click",()=>{
+                quitarCero()
+        calculadora.pantalla.textContent += boton.textContent      
         })
-    });
-
-
+                })
+    calculadora.botonesNumeros.forEach(boton=>{
+        boton.addEventListener("click",()=>{
+            quitarCero()
+            calculadora.pantalla.textContent += boton.textContent
+            primerNumero()
+            })
+                })
 }
+function primerNumero(){
+        if(calculadora.pantalla.textContent!==calculadora.botonesOperadores){
+        calculadora.primerNumero=calculadora.pantalla.textContent
+        }
+        else{
+            calculadora.primerNumero
+            calculadora.segundoNumero=true
+        }
+        console.log(calculadora.primerNumero)
+}
+function segundoNumero(){
+    if(calculadora.segundoNumero==true){
+        calculadora.segundoNumero+=calculadora.pantalla.textContent
+        console.log(calculadora.segundoNumero)
+    }
+}
+
+
+
+
+
+function quitarCero(){
+    if(calculadora.pantalla.textContent==0){
+            calculadora.pantalla.textContent ="" 
+}
+}
+
