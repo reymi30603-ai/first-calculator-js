@@ -5,14 +5,17 @@ const calculadora={
     calcu:null,
     pantalla:null,
     botonesNumeros:null,
-    botonesOperadores:null
-    
+    botonesOperadores:null,
+    esSegundoNumero:false,
+    segundoNumero:"",
+    numeros:""
 }
 iniciarCalculadora()
 
 function iniciarCalculadora(){
         obtenerElementos()
-        eventos()
+        eventosOperadores()
+        eventosNumeros()
 }
 
 function obtenerElementos(){
@@ -22,45 +25,76 @@ function obtenerElementos(){
     calculadora.calcu=document.getElementById("calcu")
 }
 
-function eventos(){
+    function eventosOperadores(){
         calculadora.botonesOperadores.forEach(boton=> {
-            boton.addEventListener("click",()=>{
+            boton.addEventListener("click",(event)=>{
+                if(boton.textContent=="="){
+                    boton.textContent=""
+                    igualar()
+                } 
+                if(boton.textContent=="ac"){
+                borrarTodo()
+                boton.textContent="0"
+                }
                 quitarCero()
-        calculadora.pantalla.textContent += boton.textContent      
+                primerNumero() 
+                operador(boton)
+                calculadora.esSegundoNumero = true 
+        calculadora.pantalla.textContent += boton.textContent 
         })
+    
                 })
-    calculadora.botonesNumeros.forEach(boton=>{
-        boton.addEventListener("click",()=>{
+            }
+    function eventosNumeros(){
+        calculadora.botonesNumeros.forEach(botone=>{
+        botone.addEventListener("click",()=>{
             quitarCero()
-            calculadora.pantalla.textContent += boton.textContent
-            primerNumero()
-            })
-                })
+        segundoNumero(botone)
+            calculadora.pantalla.textContent += botone.textContent
+        })
+    })
 }
-function primerNumero(){
-        if(calculadora.pantalla.textContent!==calculadora.botonesOperadores){
-        calculadora.primerNumero=calculadora.pantalla.textContent
-        }
-        else{
-            calculadora.primerNumero
-            calculadora.segundoNumero=true
-        }
-        console.log(calculadora.primerNumero)
-}
-function segundoNumero(){
-    if(calculadora.segundoNumero==true){
-        calculadora.segundoNumero+=calculadora.pantalla.textContent
-        console.log(calculadora.segundoNumero)
-    }
-}
-
-
-
-
-
-function quitarCero(){
+    function quitarCero(){
     if(calculadora.pantalla.textContent==0){
             calculadora.pantalla.textContent ="" 
 }
 }
+
+
+
+    function primerNumero(){
+        calculadora.primerNumero=calculadora.pantalla.textContent
+        
+        
+    }
+    function segundoNumero(botone){
+        if(calculadora.esSegundoNumero==true){
+            calculadora.segundoNumero += botone.textContent
+            
+        }
+        else{
+            console.log("no hay segundo numero")
+        }
+    }    
+    function operador(boton){
+        calculadora.operador=boton.textContent
+        console.log(calculadora.operador)
+}
+    function igualar(){
+    switch(calculadora.operador){
+        case "+":calculadora.resultado= Number(calculadora.primerNumero) + Number(calculadora.segundoNumero)
+                        break
+        case "-":calculadora.resultado= Number(calculadora.primerNumero) - Number(calculadora.segundoNumero)
+                        break
+        case "*":calculadora.resultado= Number(calculadora.primerNumero) * Number(calculadora.segundoNumero)
+                        break
+        case "/":calculadora.resultado= Number(calculadora.primerNumero) / Number(calculadora.segundoNumero)
+                        break
+    }  
+        calculadora.pantalla.textContent = calculadora.resultado    
+    }
+    function borrarTodo(){
+        calculadora.pantalla.textContent=""
+    }
+
 
