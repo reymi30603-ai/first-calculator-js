@@ -8,7 +8,8 @@ const calculadora={
     botonesOperadores:null,
     esSegundoNumero:false,
     segundoNumero:"",
-    numeros:""
+    operadoresInvisibles:null
+    
 }
 iniciarCalculadora()
 
@@ -23,24 +24,23 @@ function obtenerElementos(){
     calculadora.botonesOperadores=document.querySelectorAll(".operadores")
     calculadora.botonesNumeros=document.querySelectorAll(".numero")
     calculadora.calcu=document.getElementById("calcu")
+    calculadora.operadoresInvisibles=document.querySelectorAll(".invisible")
 }
 
     function eventosOperadores(){
         calculadora.botonesOperadores.forEach(boton=> {
             boton.addEventListener("click",(event)=>{
-                if(boton.textContent=="="){
-                    boton.textContent=""
-                    igualar()
-                } 
-                if(boton.textContent=="ac"){
-                borrarTodo()
-                boton.textContent="0"
+                if(boton.classList.contains("invisible")){
+                    igualar(boton)
+                borrarTodo(boton)
                 }
+                else{
                 quitarCero()
                 primerNumero() 
                 operador(boton)
                 calculadora.esSegundoNumero = true 
         calculadora.pantalla.textContent += boton.textContent 
+                }
         })
     
                 })
@@ -64,13 +64,14 @@ function obtenerElementos(){
 
     function primerNumero(){
         calculadora.primerNumero=calculadora.pantalla.textContent
+        console.log("Este es el primer numero "+ calculadora.primerNumero)
         
         
     }
     function segundoNumero(botone){
         if(calculadora.esSegundoNumero==true){
             calculadora.segundoNumero += botone.textContent
-            
+            console.log("Este es el segundo numero"+calculadora.segundoNumero)
         }
         else{
             console.log("no hay segundo numero")
@@ -80,7 +81,8 @@ function obtenerElementos(){
         calculadora.operador=boton.textContent
         console.log(calculadora.operador)
 }
-    function igualar(){
+    function igualar(boton){
+        if(boton.textContent=="="){
     switch(calculadora.operador){
         case "+":calculadora.resultado= Number(calculadora.primerNumero) + Number(calculadora.segundoNumero)
                         break
@@ -92,9 +94,18 @@ function obtenerElementos(){
                         break
     }  
         calculadora.pantalla.textContent = calculadora.resultado    
+        calculadora.primerNumero = calculadora.resultado
+        calculadora.esSegundoNumero=false
+        calculadora.segundoNumero =""
     }
-    function borrarTodo(){
-        calculadora.pantalla.textContent=""
+}
+
+
+    function borrarTodo(boton){
+        if(boton.textContent=="ac"){
+                calculadora.pantalla.textContent="0"
+                }
+                
     }
 
 
