@@ -26,7 +26,7 @@ const calculadora={
     function eventosOperadores(){
         calculadora.botonesOperadores.forEach(boton=> {
             boton.addEventListener("click",(event)=>{
-                 if(boton.textContent=="<<"){
+                    if(boton.textContent=="<<"){
                 boton.textContent=""
             }
                 if(boton.classList.contains("invisible")){
@@ -48,7 +48,6 @@ const calculadora={
 
     function eventosNumeros(){
         calculadora.botonesNumeros.forEach(botone=>{
-           
         botone.addEventListener("click",()=>{
             quitarCero()
         segundoNumero(botone)
@@ -70,8 +69,6 @@ const calculadora={
             calculadora.segundoNumero += botone.textContent
         }
     }    
-
-
     function operador(boton){
         calculadora.operador=boton.textContent
 }
@@ -97,17 +94,26 @@ const calculadora={
 }
     function borrarUltimo(boton){
         if(boton.textContent=="BACK"){
-        calculadora.pantalla.textContent= calculadora.pantalla.textContent.slice(0,calculadora.pantalla.textContent.length -1)
+            if(calculadora.segundoNumero){
+                calculadora.segundoNumero=calculadora.segundoNumero.slice(0,-1)
+            }
+            else if(calculadora.operador){
+                calculadora.operador=""
+            }
+            else{
+            calculadora.primerNumero = calculadora.primerNumero.slice(0,-1)
+            }
+            calculadora.pantalla.textContent = calculadora.primerNumero + calculadora.operador + calculadora.segundoNumero
         }
         if(calculadora.pantalla.textContent ==""){
-            calculadora.pantalla.textContent="0"
-            calculadora.segundoNumero=""
-            
+            calculadora.pantalla.textContent="0"   
         }
     }
     function borrarTodo(boton){
         if(boton.textContent=="ac"){
                 calculadora.pantalla.textContent="0"
+                calculadora.esSegundoNumero=false
+                calculadora.segundoNumero=""
                 }
     }
 
