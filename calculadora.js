@@ -7,8 +7,8 @@ const calculadora = {
     segundoNumero: "",
     operadoresInvisibles: null
 }
-iniciarCalculadora()
 
+iniciarCalculadora()
 function iniciarCalculadora() {
     obtenerElementos()
     eventosOperadores()
